@@ -156,10 +156,6 @@ export default async function RootLayout({
       }`}
     >
       <head>
-        <meta
-          name="google-site-verification"
-          content="5G-fZrtOT62vlITLCTHR1V3As5u5-781hfAU-VAWq2E"
-        />
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body className="min-h-screen antialiased selection:bg-[#2D4A36] selection:text-[#FAF6EE]">
