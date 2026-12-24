@@ -4,8 +4,9 @@
   "main": "index.js",
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "prisma generate && next build",
     "start": "next start",
+    "postinstall": "prisma generate",
     "db:push": "prisma db push",
     "db:seed": "tsx prisma/seed.ts"
   },
@@ -15,6 +16,7 @@
   "description": "",
   "dependencies": {
     "@prisma/client": "^6.5.0",
+    "@vercel/blob": "^3.0.1",
     "bcryptjs": "^3.0.3",
     "jose": "^6.3.1",
     "lucide-react": "^1.95.0",

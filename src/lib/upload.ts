@@ -2,6 +2,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import crypto from "node:crypto";
 import sharp from "sharp";
+import { del, put } from "@vercel/blob";
 import { prisma } from "@/lib/prisma";
 
 const MAX_FILE_SIZE_BYTES = 8 * 1024 * 1024; // 8 MB
@@ -49,11 +50,8 @@ export async function saveOptimizedImage(file: File): Promise<string> {
     throw new Error("Unsupported image format.");
   }
 
-  const uploadDir = await ensureUploadDir();
   const filename = `${crypto.randomUUID()}.webp`;
-  const outputPath = path.join(uploadDir, filename);
-
-  await sharp(inputBuffer)
+  const optimizedBuffer = await sharp(inputBuffer)
     .rotate()
     .resize({
       width: 1600,
@@ -62,9 +60,40 @@ export async function saveOptimizedImage(file: File): Promise<string> {
       withoutEnlargement: true,
     })
     .webp({ quality: 82 })
-    .toFile(outputPath);
+    .toBuffer();
+
+  if (process.env.BLOB_READ_WRITE_TOKEN) {
+    const blob = await put(`oasis-coffee/${filename}`, optimizedBuffer, {
+      access: "public",
+      contentType: "image/webp",
+      addRandomSuffix: false,
+    });
+    return blob.url;
+  }
+
+  if (process.env.VERCEL === "1") {
+    throw new Error(
+      "Image uploads on Vercel require BLOB_READ_WRITE_TOKEN (create a Blob Store in Vercel Storage)."
+    );
+  }
+
+  const uploadDir = await ensureUploadDir();
+  const outputPath = path.join(uploadDir, filename);
+  await fs.writeFile(outputPath, optimizedBuffer);
 
   return `/api/uploads/${filename}`;
+}
+
+function isVercelBlobUrl(imageUrl: string): boolean {
+  try {
+    const parsed = new URL(imageUrl);
+    return (
+      parsed.protocol === "https:" &&
+      parsed.hostname.endsWith(".public.blob.vercel-storage.com")
+    );
+  } catch {
+    return false;
+  }
 }
 
 export async function isManagedUploadReferenced(imageUrl: string): Promise<boolean> {
@@ -85,24 +114,45 @@ export async function isManagedUploadReferenced(imageUrl: string): Promise<boole
 }
 
 export async function deleteUploadedImageIfManaged(imageUrl: string | null | undefined): Promise<void> {
-  if (!imageUrl || !imageUrl.startsWith("/api/uploads/")) {
+  if (!imageUrl) {
     return;
   }
 
-  const filename = path.basename(imageUrl);
-  if (!/^[a-zA-Z0-9_-]+\.webp$/.test(filename)) {
+  const isLocalManaged = imageUrl.startsWith("/api/uploads/");
+  const isBlobManaged = isVercelBlobUrl(imageUrl);
+  if (!isLocalManaged && !isBlobManaged) {
     return;
   }
 
-  // Only delete from disk when no database record still references this asset
-  if (await isManagedUploadReferenced(imageUrl)) {
+  if (isLocalManaged) {
+    const filename = path.basename(imageUrl);
+    if (!/^[a-zA-Z0-9_-]+\.webp$/.test(filename)) {
+      return;
+    }
+
+    // Only delete from disk when no database record still references this asset
+    if (await isManagedUploadReferenced(imageUrl)) {
+      return;
+    }
+
+    const filePath = path.join(getUploadDir(), filename);
+    try {
+      await fs.unlink(filePath);
+    } catch {
+      // Ignore if already deleted
+    }
     return;
   }
 
-  const filePath = path.join(getUploadDir(), filename);
-  try {
-    await fs.unlink(filePath);
-  } catch {
-    // Ignore if already deleted
+  if (isBlobManaged && process.env.BLOB_READ_WRITE_TOKEN) {
+    if (await isManagedUploadReferenced(imageUrl)) {
+      return;
+    }
+
+    try {
+      await del(imageUrl);
+    } catch {
+      // Ignore if already deleted
+    }
   }
 }

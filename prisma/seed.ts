@@ -29,7 +29,9 @@ async function main() {
     create: {
       id: 1,
       shopName: "Oasis Coffee",
-      address: "Editable in Admin → Website Info (Add your street & city)",
+      address: "Addis Ababa, lebu medhanialem",
+      googleMapsUrl:
+        "https://www.google.com/maps/place/Oasis+coffee/@8.9524602,38.7139582,185m/data=!3m1!1e3!4m15!1m8!3m7!1s0x164b81409a846de7:0x4bafec915484fb52!2sJemo+Medeanealem+Church,+Addis+Ababa!3b1!8m2!3d8.9529624!4d38.7163612!16s%2Fg%2F11c3p2k5_j!3m5!1s0x164b811357f41011:0xaf1eee26add84836!8m2!3d8.9526838!4d38.7138976!16s%2Fg%2F11mm52mttl?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
       logoUrl: "/images/oasis-logo.svg",
       defaultTheme: "light",
     },

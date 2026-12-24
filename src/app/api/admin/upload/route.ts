@@ -37,7 +37,8 @@ export async function POST(req: Request) {
       (error.message.includes("Invalid file") ||
         error.message.includes("Image size") ||
         error.message.includes("Corrupted") ||
-        error.message.includes("Unsupported"))
+        error.message.includes("Unsupported") ||
+        error.message.includes("BLOB_READ_WRITE_TOKEN"))
     ) {
       return NextResponse.json({ error: error.message }, { status: 400 });
     }
