@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-primary: #faf6ee;
+  --bg-secondary: #f3ece0;
+  --bg-card: #ffffff;
+  --text-primary: #1f2421;
+  --text-secondary: #5a524c;
+  --forest: #2d4a36;
+  --forest-hover: #233b2b;
+  --forest-muted: #dce5dd;
+  --coffee: #6f4e37;
+  --coffee-light: #a67c52;
+  --border-color: #e4dacb;
+}
+
+.dark {
+  --bg-primary: #18120e;
+  --bg-secondary: #221914;
+  --bg-card: #2a2019;
+  --text-primary: #faf6ee;
+  --text-secondary: #cbbdb0;
+  --forest: #4f805e;
+  --forest-hover: #5e966f;
+  --forest-muted: #243629;
+  --coffee: #c89f75;
+  --coffee-light: #dfb993;
+  --border-color: #3a2d24;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  transition: background-color 0.35s ease, color 0.35s ease;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: var(--font-display), Georgia, serif;
+}
+
+.font-heading {
+  font-family: var(--font-heading), Georgia, serif;
+}
+
+/* Subtle paper/cream grain texture */
+.oasis-texture {
+  background-image: radial-gradient(
+    rgba(111, 78, 55, 0.05) 1px,
+    transparent 0
+  );
+  background-size: 24px 24px;
+}
+
+.dark .oasis-texture {
+  background-image: radial-gradient(
+    rgba(250, 246, 238, 0.035) 1px,
+    transparent 0
+  );
+}
+
+/* Hide scrollbars on horizontal category strip while keeping scrollability */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Scroll reveal utility */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-modal-in {
+  animation: modalIn 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
