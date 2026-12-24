@@ -27,6 +27,10 @@ const jakarta = Plus_Jakarta_Sans({
   display: "swap",
 });
 
+const SITE_VERIFICATION: Metadata["verification"] = {
+  google: "5G-fZrtOT62vlITLCTHR1V3As5u5-781hfAU-VAWq2E",
+};
+
 export async function generateMetadata(): Promise<Metadata> {
   try {
     const [settings, homepage] = await Promise.all([
@@ -100,6 +104,7 @@ export async function generateMetadata(): Promise<Metadata> {
         description,
         images: [ogImage],
       },
+      verification: SITE_VERIFICATION,
     };
   } catch {
     const siteUrl = getSiteUrl();
@@ -111,6 +116,7 @@ export async function generateMetadata(): Promise<Metadata> {
       alternates: {
         canonical: "/",
       },
+      verification: SITE_VERIFICATION,
       robots: {
         index: true,
         follow: true,
