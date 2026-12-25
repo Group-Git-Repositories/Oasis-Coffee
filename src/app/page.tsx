@@ -30,9 +30,9 @@ export default async function HomePage() {
   ]);
 
   const safeHomepage = homepage ?? {
-    heroHeadline: "But First Coffee",
+    heroHeadline: "But First ... Coffee",
     heroSubtext:
-      "Your cozy corner for freshly pulled espresso, iced brews, and unhurried study sessions.",
+      "A quiet ritual in every cup — rich coffee, spiced teas, and refreshing cold drinks.",
     heroImageUrl: "/images/seed/hero-interior-murals.jpg",
     aboutTitle: "Oasis Coffee",
     aboutText:

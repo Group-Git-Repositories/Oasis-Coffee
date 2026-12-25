@@ -55,7 +55,7 @@ model GalleryImage {
 
 model HomepageContent {
   id            Int      @id @default(1)
-  heroHeadline  String   @default("But First Coffee")
+  heroHeadline  String   @default("But First ... Coffee")
   heroSubtext   String
   heroImageUrl  String
   aboutTitle    String   @default("Oasis Coffee")

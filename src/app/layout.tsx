@@ -41,7 +41,7 @@ export async function generateMetadata(): Promise<Metadata> {
     ]);
 
     const shopName = settings?.shopName || "Oasis Coffee";
-    const headline = homepage?.heroHeadline || "But First Coffee";
+    const headline = homepage?.heroHeadline || "But First ... Coffee";
     const hasCustomAddress = hasCustomBusinessAddress(settings?.address);
     const title = hasCustomAddress
       ? `${shopName} | ${headline} — ${settings!.address}`
@@ -105,9 +105,9 @@ export async function generateMetadata(): Promise<Metadata> {
     const siteUrl = getSiteUrl();
     return {
       metadataBase: new URL(siteUrl),
-      title: "Oasis Coffee | But First Coffee — Specialty Coffee Shop",
+      title: "Oasis Coffee | But First ... Coffee — Specialty Coffee Shop",
       description:
-        "Oasis Coffee — warm, cozy, student-friendly coffee house.",
+        "Oasis Coffee — A quiet ritual in every cup — rich coffee, spiced teas, and refreshing cold drinks.",
       alternates: {
         canonical: "/",
       },

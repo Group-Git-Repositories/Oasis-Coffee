@@ -146,8 +146,7 @@ export function MenuSection({
               className="w-16 h-0.5 mx-auto my-4 rounded-full bg-gradient-to-r from-transparent via-[var(--coffee-light)] to-transparent"
             />
             <p className="text-[var(--text-secondary)] text-sm sm:text-base leading-relaxed">
-              A quiet ritual in every cup &mdash; rich coffee, spiced teas, and
-              refreshing cold drinks.
+              Freshly brewed coffee and cold drinks, made to slow the day down.
             </p>
           </div>
         </Reveal>

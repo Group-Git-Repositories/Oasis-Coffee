@@ -18,6 +18,8 @@ export function HeroSection({
     if (el) el.scrollIntoView({ behavior: "smooth" });
   };
 
+  const ellipsisMatch = homepage.heroHeadline.match(/^(.*?\.\.\.)\s+(.+)$/);
+
   return (
     <section
       id="home"
@@ -56,7 +58,14 @@ export function HeroSection({
 
         <div className="animate-fade-up">
           <h1 className="font-display text-4xl sm:text-6xl md:text-7xl font-bold text-[#FAF6EE] leading-[1.08] tracking-tight mb-5 drop-shadow-sm">
-            {homepage.heroHeadline}
+            {ellipsisMatch ? (
+              <>
+                {ellipsisMatch[1]} <br className="sm:hidden" />
+                {ellipsisMatch[2]}
+              </>
+            ) : (
+              homepage.heroHeadline
+            )}
           </h1>
 
           <p className="max-w-xl mx-auto text-base sm:text-lg md:text-xl text-[#FAF6EE]/90 leading-relaxed mb-9 font-normal">
