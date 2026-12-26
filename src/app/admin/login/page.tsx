@@ -44,15 +44,15 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="relative min-h-screen flex items-center justify-center px-4 py-12 overflow-hidden bg-gradient-to-br from-[#1d3325] via-[#233f2d] to-[#182b1f] oasis-texture">
+    <div className="relative h-dvh w-full flex items-center justify-center px-4 py-4 sm:py-8 overflow-hidden bg-gradient-to-br from-[#1d3325] via-[#233f2d] to-[#182b1f] oasis-texture">
       {/* Ambient botanical & coffee glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-32 -right-24 w-[28rem] h-[28rem] rounded-full bg-emerald-400/25 blur-3xl"
+        className="pointer-events-none absolute -top-24 -right-20 sm:-top-32 sm:-right-24 w-72 h-72 sm:w-[28rem] sm:h-[28rem] rounded-full bg-emerald-400/25 blur-3xl"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-36 -left-24 w-[26rem] h-[26rem] rounded-full bg-amber-300/20 blur-3xl"
+        className="pointer-events-none absolute -bottom-24 -left-20 sm:-bottom-36 sm:-left-24 w-72 h-72 sm:w-[26rem] sm:h-[26rem] rounded-full bg-amber-300/20 blur-3xl"
       />
       <div
         aria-hidden="true"
@@ -60,24 +60,24 @@ export default function AdminLoginPage() {
       />
 
       {/* Hand-drawn CoffeeBranchIllustration & bean accents */}
-      <CoffeeBranchIllustration className="pointer-events-none absolute -right-10 -top-6 w-64 h-64 sm:w-80 sm:h-80 lg:w-[26rem] lg:h-[26rem] text-emerald-300/35 rotate-12" />
-      <CoffeeBranchIllustration className="pointer-events-none absolute -left-10 -bottom-8 w-60 h-60 sm:w-76 sm:h-76 lg:w-96 lg:h-96 text-emerald-300/30 -scale-x-100 -scale-y-100 rotate-12" />
-      <CoffeeBeanSketch className="pointer-events-none absolute top-14 left-8 sm:left-16 w-12 h-12 sm:w-16 sm:h-16 text-amber-200/25 -rotate-12" />
-      <CoffeeBeanSketch className="pointer-events-none absolute bottom-14 right-8 sm:right-20 w-10 h-10 sm:w-14 sm:h-14 text-amber-200/25 rotate-45" />
+      <CoffeeBranchIllustration className="pointer-events-none absolute -right-8 -top-4 sm:-right-10 sm:-top-6 w-52 h-52 sm:w-80 sm:h-80 lg:w-[26rem] lg:h-[26rem] text-emerald-300/35 rotate-12" />
+      <CoffeeBranchIllustration className="pointer-events-none absolute -left-8 -bottom-6 sm:-left-10 sm:-bottom-8 w-52 h-52 sm:w-76 sm:h-76 lg:w-96 lg:h-96 text-emerald-300/30 -scale-x-100 -scale-y-100 rotate-12" />
+      <CoffeeBeanSketch className="pointer-events-none absolute top-6 left-5 sm:top-14 sm:left-16 w-11 h-11 sm:w-16 sm:h-16 text-amber-200/25 -rotate-12" />
+      <CoffeeBeanSketch className="pointer-events-none absolute bottom-6 right-5 sm:bottom-14 sm:right-20 w-10 h-10 sm:w-14 sm:h-14 text-amber-200/25 rotate-45" />
 
-      <div className="relative z-10 w-full max-w-md rounded-2xl bg-[#213327]/85 backdrop-blur-xl border border-emerald-300/30 shadow-[0_24px_80px_rgba(0,0,0,0.45)] p-7 sm:p-9">
+      <div className="relative z-10 w-full max-w-md rounded-2xl bg-[#213327]/85 backdrop-blur-xl border border-emerald-300/30 shadow-[0_24px_80px_rgba(0,0,0,0.45)] p-5 sm:p-9">
         <div
           aria-hidden="true"
           className="absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-emerald-300/70 to-transparent"
         />
-        <div className="flex flex-col items-center text-center mb-8">
-          <div className="w-12 h-12 rounded-xl bg-emerald-400/20 border border-emerald-300/40 text-emerald-200 flex items-center justify-center mb-4 shadow-inner">
-            <Coffee className="w-6 h-6" />
+        <div className="flex flex-col items-center text-center mb-5 sm:mb-8">
+          <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-emerald-400/20 border border-emerald-300/40 text-emerald-200 flex items-center justify-center mb-3 sm:mb-4 shadow-inner">
+            <Coffee className="w-5 h-5 sm:w-6 sm:h-6" />
           </div>
-          <h1 className="text-2xl font-bold text-white tracking-tight">
+          <h1 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
             Oasis Coffee Admin
           </h1>
-          <p className="text-sm text-emerald-100/75 mt-1">
+          <p className="text-xs sm:text-sm text-emerald-100/75 mt-1">
             Sign in to manage menu, gallery, and site content
           </p>
         </div>
@@ -85,14 +85,14 @@ export default function AdminLoginPage() {
         {error && (
           <div
             role="alert"
-            className="mb-5 flex items-start gap-2.5 rounded-xl bg-red-500/10 border border-red-500/30 px-4 py-3 text-sm text-red-300"
+            className="mb-4 sm:mb-5 flex items-start gap-2.5 rounded-xl bg-red-500/10 border border-red-500/30 px-4 py-2.5 sm:py-3 text-sm text-red-300"
           >
             <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
             <span>{error}</span>
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} className="space-y-3 sm:space-y-4">
           <div>
             <label
               htmlFor="admin-username"
@@ -158,7 +158,7 @@ export default function AdminLoginPage() {
           </button>
         </form>
 
-        <div className="mt-6 pt-5 border-t border-emerald-400/20 text-center">
+        <div className="mt-4 pt-4 sm:mt-6 sm:pt-5 border-t border-emerald-400/20 text-center">
           <a
             href="/"
             className="text-xs text-emerald-100/70 hover:text-emerald-200 transition-colors"
