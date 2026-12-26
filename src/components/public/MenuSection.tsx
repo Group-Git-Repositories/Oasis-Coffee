@@ -129,7 +129,7 @@ export function MenuSection({
       className="relative scroll-mt-16 pt-6 pb-16 sm:pt-10 sm:pb-24 px-4 sm:px-6 oasis-texture overflow-hidden"
     >
       {/* Subtle Hand-Drawn Botanical Accent */}
-      <CoffeeBranchIllustration className="hidden lg:block absolute -right-6 top-6 w-44 h-44 text-[var(--forest)] opacity-25 pointer-events-none" />
+      <CoffeeBranchIllustration className="block absolute -right-4 top-2 w-24 h-24 sm:-right-5 sm:top-4 sm:w-32 sm:h-32 lg:-right-6 lg:top-6 lg:w-44 lg:h-44 text-[var(--forest)] opacity-25 pointer-events-none" />
 
       <div className="max-w-6xl mx-auto">
         <Reveal>
