@@ -49,7 +49,7 @@ async function main() {
       heroImageUrl: "/images/seed/hero-interior-murals.jpg",
       aboutTitle: "Oasis Coffee",
       aboutText:
-        "Built for students, creators, and coffee lovers, Oasis Coffee blends warm hospitality with handcrafted Ethiopian coffee and refreshing cold drinks. Whether you are starting an early morning study sprint or catching up with friends, there is always a seat waiting for you.",
+        "Tucked in Lebu Medhanialem, Addis Ababa — just steps from Jemo Medhanialem — Oasis Coffee is a warm neighborhood café built for students, creators, and coffee lovers. We blend cozy Ethiopian hospitality with freshly pulled espresso, spiced teas, and refreshing cold drinks. Whether you are starting an early morning study sprint or catching up with friends, there is always a seat waiting for you.",
       aboutImageUrl: "/images/seed/oasis-sign.jpg",
     },
   });
