@@ -119,8 +119,17 @@ export function buildCafeJsonLd({
       })),
     }));
 
-  return {
-    "@context": "https://schema.org",
+  const websiteSchema = {
+    "@type": "WebSite",
+    "@id": `${siteUrl}/#website`,
+    name: settings.shopName,
+    url: `${siteUrl}/`,
+    publisher: {
+      "@id": `${siteUrl}/#cafe`,
+    },
+  };
+
+  const cafeSchema = {
     "@type": "CafeOrCoffeeShop",
     "@id": `${siteUrl}/#cafe`,
     name: settings.shopName,
@@ -162,6 +171,11 @@ export function buildCafeJsonLd({
           },
         }
       : {}),
+  };
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [websiteSchema, cafeSchema],
   };
 }
 
