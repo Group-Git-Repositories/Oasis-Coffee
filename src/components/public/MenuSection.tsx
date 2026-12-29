@@ -88,7 +88,7 @@ export function MenuSection({
       key={product.id}
       type="button"
       onClick={() => setActiveProduct(product)}
-      className="group text-left rounded-2xl bg-[var(--bg-card)] border border-[var(--border-color)] p-4 sm:p-5 shadow-sm hover:shadow-md hover:-translate-y-0.5 hover:border-[var(--forest)]/50 transition-all duration-200 flex items-center gap-4 cursor-pointer"
+      className="group text-left rounded-2xl bg-[#F6F0E5] dark:bg-[#201813] border border-[#D7C9B4] dark:border-[#433328] p-4 sm:p-5 shadow-xs hover:shadow-md hover:-translate-y-0.5 hover:border-[var(--forest)]/55 dark:hover:border-[var(--forest)]/60 transition-all duration-200 flex items-center gap-4 cursor-pointer"
     >
       {product.imageUrl ? (
         <div className="w-20 h-20 sm:w-22 sm:h-22 shrink-0 rounded-xl overflow-hidden bg-[var(--bg-secondary)]">
