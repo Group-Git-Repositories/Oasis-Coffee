@@ -60,20 +60,20 @@ export function GallerySection({ images }: { images: GalleryItem[] }) {
           </div>
         </Reveal>
 
-        {/* Masonry + Responsive Grid */}
-        <div className="columns-1 sm:columns-2 lg:columns-3 gap-5 space-y-5">
+        {/* Uniform Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {images.map((item, idx) => (
             <Reveal key={item.id} delay={Math.min(idx * 60, 240)}>
               <button
                 type="button"
                 onClick={() => setSelectedIndex(idx)}
-                className="group relative block w-full break-inside-avoid rounded-2xl overflow-hidden bg-[var(--bg-card)] border border-[var(--border-color)] shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer text-left"
+                className="group relative block w-full aspect-[4/3] rounded-2xl overflow-hidden bg-[var(--bg-card)] border border-[var(--border-color)] shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer text-left"
               >
                 <img
                   src={item.imageUrl}
                   alt={item.title || "Oasis Coffee gallery"}
                   loading="lazy"
-                  className="w-full h-auto object-cover group-hover:scale-[1.04] transition-transform duration-500"
+                  className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500"
                 />
                 {(item.title || item.caption) && (
                   <div className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/80 via-black/40 to-transparent opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-300">

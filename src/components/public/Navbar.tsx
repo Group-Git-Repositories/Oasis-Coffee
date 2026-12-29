@@ -115,6 +115,21 @@ export function Navbar({
   }, [measureSlots]);
 
   useEffect(() => {
+    if (!mobileOpen) return;
+
+    const closeOnScroll = () => setMobileOpen(false);
+    window.addEventListener("scroll", closeOnScroll, { passive: true });
+    window.addEventListener("touchmove", closeOnScroll, { passive: true });
+    window.addEventListener("wheel", closeOnScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", closeOnScroll);
+      window.removeEventListener("touchmove", closeOnScroll);
+      window.removeEventListener("wheel", closeOnScroll);
+    };
+  }, [mobileOpen]);
+
+  useEffect(() => {
     const sections = NAV_LINKS.map((l) => document.getElementById(l.id)).filter(
       Boolean
     ) as HTMLElement[];
@@ -149,7 +164,9 @@ export function Navbar({
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-40 transition-[background-color,box-shadow] duration-300 ${
+        className={`fixed top-0 left-0 right-0 ${
+          mobileOpen && !scrolled ? "z-50" : "z-40"
+        } transition-[background-color,box-shadow] duration-300 ${
           scrolled
             ? "bg-[var(--bg-primary)]/85 backdrop-blur-md shadow-sm"
             : "bg-gradient-to-b from-black/55 to-transparent bg-no-repeat"
