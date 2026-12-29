@@ -13,7 +13,29 @@ export function Footer({ settings }: { settings: WebsiteSettingsData }) {
   return (
     <footer className="border-t border-[var(--border-color)] bg-[var(--bg-secondary)]/50 py-10 px-4 sm:px-6">
       <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
-        <div>
+        {/* Fixed RohaDev Branding */}
+        <a
+          href="https://main-website-portfolio-sandy.vercel.app/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="sm:order-2 flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-[var(--bg-card)] border border-[var(--border-color)] shadow-xs hover:border-[var(--forest)]/60 hover:shadow-sm transition-all group"
+        >
+          <img
+            src="/images/rohadev-logo.jpg"
+            alt="RohaDev"
+            className="w-9 h-9 object-contain rounded-md bg-white p-0.5 shrink-0"
+          />
+          <div className="text-left">
+            <p className="text-xs font-bold tracking-wide text-[var(--text-primary)] group-hover:text-[var(--forest)] transition-colors">
+              Developed by RohaDev
+            </p>
+            <p className="text-[11px] text-[var(--text-secondary)]">
+              From Timeless Roots to Future Tech
+            </p>
+          </div>
+        </a>
+
+        <div className="sm:order-1">
           <p className="font-display font-bold text-lg text-[var(--text-primary)]">
             {settings.shopName}
           </p>
@@ -92,28 +114,6 @@ export function Footer({ settings }: { settings: WebsiteSettingsData }) {
             </div>
           )}
         </div>
-
-        {/* Fixed RohaDev Branding */}
-        <a
-          href="https://main-website-portfolio-sandy.vercel.app/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-[var(--bg-card)] border border-[var(--border-color)] shadow-xs hover:border-[var(--forest)]/60 hover:shadow-sm transition-all group"
-        >
-          <img
-            src="/images/rohadev-logo.jpg"
-            alt="RohaDev"
-            className="w-9 h-9 object-contain rounded-md bg-white p-0.5 shrink-0"
-          />
-          <div className="text-left">
-            <p className="text-xs font-bold tracking-wide text-[var(--text-primary)] group-hover:text-[var(--forest)] transition-colors">
-              Developed by RohaDev
-            </p>
-            <p className="text-[11px] text-[var(--text-secondary)]">
-              From Timeless Roots to Future Tech
-            </p>
-          </div>
-        </a>
       </div>
     </footer>
   );
