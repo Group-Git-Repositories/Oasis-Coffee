@@ -29,15 +29,15 @@ export function HeroSection({
       <img
         src={homepage.heroImageUrl}
         alt={`${shopName} interior`}
-        className="absolute inset-0 w-full h-full object-cover object-center scale-[1.03] blur-[1.5px]"
+        className="absolute inset-0 w-full h-full object-cover object-center scale-[1.02] blur-[1px] brightness-110"
       />
 
-      {/* Rich Atmospheric Gradient Overlay */}
+      {/* Light Atmospheric Gradient Overlay */}
       <div
         className="absolute inset-0"
         style={{
           background:
-            "linear-gradient(180deg, rgba(20, 29, 23, 0.72) 0%, rgba(24, 18, 14, 0.60) 50%, rgba(24, 18, 14, 0.84) 100%)",
+            "linear-gradient(180deg, rgba(20, 29, 23, 0.40) 0%, rgba(24, 18, 14, 0.26) 50%, rgba(24, 18, 14, 0.48) 100%)",
         }}
       />
 
@@ -68,7 +68,7 @@ export function HeroSection({
             )}
           </h1>
 
-          <p className="max-w-xl mx-auto text-base sm:text-lg md:text-xl text-[#FAF6EE]/90 leading-relaxed mb-9 font-normal">
+          <p className="max-w-xl mx-auto text-base sm:text-lg md:text-xl text-[#FAF6EE]/95 leading-relaxed mb-9 font-normal drop-shadow-sm">
             {homepage.heroSubtext}
           </p>
 
